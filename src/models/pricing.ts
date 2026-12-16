@@ -3,7 +3,7 @@ import type { ModelCost } from "../kit/pricing";
 export type { ModelCost } from "../kit/pricing";
 
 // Published Ollama Cloud rates from https://ollama.com/pricing, captured
-// 2026-11-25. The API does not expose pricing, so this table mirrors the
+// 2026-12-16. The API does not expose pricing, so this table mirrors the
 // pricing page: family rows cover unlisted tags, while tag-specific rows
 // (gpt-oss) apply only to the listed tags. DeepSeek V4 Pro and DeepSeek
 // V4.1 Flash publish off-peak rates as labeled rows, applying outside
@@ -14,12 +14,15 @@ export type { ModelCost } from "../kit/pricing";
 // without guessing.
 
 export const PUBLISHED_MODEL_COSTS: Readonly<Record<string, ModelCost>> = {
+  "beam": { input: 0.125, cacheRead: 0.015, output: 0.4 },
   "deepseek-v4.1-flash": { input: 0.15, cacheRead: 0.003, output: 0.6 },
   "deepseek-v4-pro": { input: 0.66, cacheRead: 0.022, output: 1.98 },
+  "ergo": { input: 1.1, cacheRead: 0.033, output: 3.3 },
   "gemma4": { input: 0.14, cacheRead: 0.05, output: 0.4 },
   "glm-5.2": { input: 1.4, cacheRead: 0.26, output: 4.4 },
   "glm-5.3": { input: 1.4, cacheRead: 0.26, output: 4.4 },
   "glm-5.3-flash": { input: 0.15, cacheRead: 0.03, output: 0.5 },
+  "glm-5.4": { input: 1.4, cacheRead: 0.26, output: 4.4 },
   "gpt-oss:120b": { input: 0.15, cacheRead: 0.014, output: 0.6 },
   "gpt-oss:20b": { input: 0.07, cacheRead: 0.035, output: 0.3 },
   "hy4": { input: 0.834, cacheRead: 0.042, output: 2.501 },

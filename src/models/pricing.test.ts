@@ -6,6 +6,10 @@ import { costCategory, modelPricingFields } from "../kit/pricing";
 test("maps published Ollama Cloud rates for hosted model ids", () => {
   assert.deepEqual(ollamaModelCost("glm-5.3"), { input: 1.4, cacheRead: 0.26, output: 4.4 });
   assert.deepEqual(ollamaModelCost("glm-5.3-flash"), { input: 0.15, cacheRead: 0.03, output: 0.5 });
+  assert.deepEqual(ollamaModelCost("glm-5.4"), { input: 1.4, cacheRead: 0.26, output: 4.4 });
+  assert.deepEqual(ollamaModelCost("ergo"), { input: 1.1, cacheRead: 0.033, output: 3.3 });
+  assert.deepEqual(ollamaModelCost("beam"), { input: 0.125, cacheRead: 0.015, output: 0.4 });
+  assert.deepEqual(ollamaModelCost("deepseek-v4.1-flash:1214"), { input: 0.15, cacheRead: 0.003, output: 0.6 });
   assert.deepEqual(ollamaModelCost("glm-5.2"), { input: 1.4, cacheRead: 0.26, output: 4.4 });
   assert.deepEqual(ollamaModelCost("deepseek-v4.1-flash"), { input: 0.15, cacheRead: 0.003, output: 0.6 });
   assert.deepEqual(ollamaModelCost("deepseek-v4-pro:0813"), { input: 0.66, cacheRead: 0.022, output: 1.98 });

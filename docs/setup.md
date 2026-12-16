@@ -74,7 +74,7 @@ Account utilization comes from Ollama's bearer-authenticated `/api/usage` respon
 
 ## Thinking effort
 
-Thinking controls appear only where the accepted native values are known. Ordered effort controls default to High, while verified binary controls default On. GPT-OSS offers Low, Medium, and High; Kimi K3 offers Off, Low, High, and Max; GLM 5.2 and DeepSeek V4 offer Off, High, and Max. MiniMax M3 offers Default, Low, Medium, High, and Max; High is selected initially, while an explicit Default leaves the native `think` field unset. Off remains omitted because the service still returns a trace. MiniMax M2.7 remains model-managed because Ollama Cloud does not honor its disable value. The picker selection applies to that request through Ollama's native `think` field.
+Thinking controls appear only where the accepted native values are known. Ordered effort controls default to High, while verified binary controls default On. GPT-OSS offers Low, Medium, and High; Kimi K3 offers Off, Low, High, and Max; GLM 5.2 and DeepSeek V4 offer Off, High, and Max; GLM 5.4 offers Low, High, and Max; Ergo offers Off, Low, Medium, High, and Max. MiniMax M3 offers Default, Low, Medium, High, and Max; High is selected initially, while an explicit Default leaves the native `think` field unset. Off remains omitted because the service still returns a trace. MiniMax M2.7 remains model-managed because Ollama Cloud does not honor its disable value. The picker selection applies to that request through Ollama's native `think` field.
 
 ## Troubleshooting
 

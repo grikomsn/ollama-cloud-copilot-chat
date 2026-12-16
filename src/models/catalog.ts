@@ -66,52 +66,66 @@ export type Fetch = (input: string | URL | Request, init?: RequestInit) => Promi
 // output ceilings that /api/show does not currently publish.
 const SNAPSHOT: readonly SnapshotModel[] = [
   // hy4 is Hunyuan's 4th-generation multimodal model (live verified
-  // 2026-11-25): /api/show reports a 1M context, models.dev publishes the
-  // 65536 output ceiling, and live chat probes verified vision, thinking
+  // 2026-12-16): /api/show reports a 1M context, a live limit probe rejected
+  // output above 131072, and chat probes verified vision, thinking
   // (trace suppressed by think:false), and tool capabilities.
-  { id: "hy4", contextLength: 1048576, maxOutputTokens: 65536, capabilities: "vision thinking completion tools" },
+  { id: "hy4", contextLength: 1048576, maxOutputTokens: 131072, capabilities: "vision thinking completion tools" },
   // inkling-2-small is the first hosted Inkling model (live verified
-  // 2026-11-25): /api/show reports a 1M context, a live limit probe rejected
-  // output above 262144, and chat probes verified vision, thinking
+  // 2026-12-16): /api/show reports a 1M context, a live limit probe rejected
+  // output above 131072, and chat probes verified vision, thinking
   // (trace suppressed by think:false), and tool capabilities.
-  { id: "inkling-2-small", contextLength: 1048576, maxOutputTokens: 262144, capabilities: "vision thinking completion tools" },
+  { id: "inkling-2-small", contextLength: 1048576, maxOutputTokens: 131072, capabilities: "vision thinking completion tools" },
   // minimax-m3.1-flash is the newly hosted M3.1-generation flash variant.
   // The context matches live /api/show and models.dev; the output ceiling
-  // comes from models.dev, and /api/show plus a live chat probe verified
-  // the thinking, vision, and tool capabilities.
-  { id: "minimax-m3.1-flash", contextLength: 1000000, maxOutputTokens: 512000, capabilities: "vision thinking completion tools" },
+  // comes from a live limit-probe rejection, and /api/show plus a live chat
+  // probe verified the thinking, vision, and tool capabilities.
+  { id: "minimax-m3.1-flash", contextLength: 1000000, maxOutputTokens: 524288, capabilities: "vision thinking completion tools" },
   // muse-spark-open published pricing (2026-10-16) but no snapshot row; the
   // context comes from /api/show and models.dev. The output ceiling accepted
   // the top probe tier, matching the other 1M-context models.
   { id: "muse-spark-open", contextLength: 1048576, maxOutputTokens: 524288, capabilities: "vision thinking completion tools" },
-  // beam is Reflection's open agentic/coding model. It has no models.dev
-  // entry yet; the context comes from /api/show and the output ceiling from
-  // a live limit probe (it rejects above 131072).
+  // beam is Reflection's open agentic/coding model. The context comes from
+  // /api/show and the output ceiling from a live limit probe (it rejects
+  // above 131072).
   { id: "beam", contextLength: 1048576, maxOutputTokens: 131072, capabilities: "thinking completion tools" },
+  // ergo is Amazon's open-weights agentic model (live verified 2026-12-16):
+  // /api/show reports a 1M context, a live limit probe rejected output above
+  // 131072, and chat probes verified thinking (trace suppressed by
+  // think:false) and tools.
+  { id: "ergo", contextLength: 1048576, maxOutputTokens: 131072, capabilities: "thinking completion tools" },
   { id: "glm-5.3", contextLength: 1048576, maxOutputTokens: 524288, capabilities: "thinking completion tools" },
   { id: "glm-5.3-flash", contextLength: 1048576, maxOutputTokens: 524288, capabilities: "vision thinking completion tools" },
+  // glm-5.4 is Z.ai's Loop Transformer flagship (live verified 2026-12-16):
+  // /api/show reports a 1M context, models.dev and the model card publish the
+  // 131072 output ceiling, and chat probes verified vision, thinking, and
+  // tools.
+  { id: "glm-5.4", contextLength: 1048576, maxOutputTokens: 131072, capabilities: "vision thinking completion tools" },
   { id: "deepseek-v4.1-flash", contextLength: 1048576, maxOutputTokens: 393216, capabilities: "vision thinking completion tools" },
-  // deepseek-v4.1-flash:1017 is the 2026-10-17 tagged retrain. It has no
-  // models.dev entry yet; context comes from /api/show and the output
-  // ceiling from a live limit-probe rejection (matches the base row).
+  // deepseek-v4.1-flash:1017 is the 2026-10-17 tagged retrain; context comes
+  // from /api/show and the output ceiling from a live limit-probe rejection.
   { id: "deepseek-v4.1-flash:1017", contextLength: 1048576, maxOutputTokens: 393216, capabilities: "vision thinking completion tools" },
+  // deepseek-v4.1-flash:1214 is the 2026-12-14 retrain (live verified
+  // 2026-12-16): /api/show reports a 1M context, a live limit probe rejected
+  // output above 393216, and chat probes verified vision, thinking (trace
+  // suppressed by think:false), and tools.
+  { id: "deepseek-v4.1-flash:1214", contextLength: 1048576, maxOutputTokens: 393216, capabilities: "vision thinking completion tools" },
   { id: "kimi-k3", contextLength: 1048576, maxOutputTokens: 524288, capabilities: "vision thinking completion tools" },
   // kimi-k3.1-pro is the 2026-11 K3.1 Pro refresh. models.dev publishes the
   // 1048576 output ceiling; live chat probes (2026-11-25) verified vision,
   // thinking (trace suppressed by think:false), and tool capabilities.
   { id: "kimi-k3.1-pro", contextLength: 1048576, maxOutputTokens: 1048576, capabilities: "vision thinking completion tools" },
   // mimo-v2.6-flash and mimo-v2.6-pro are Xiaomi's hosted MiMo V2.6 models
-  // (live verified 2026-11-25): /api/show reports a 1M context, a live limit
-  // probe rejected output above 262144 on both, and chat probes verified
+  // (live verified 2026-12-16): /api/show reports a 1M context, a live limit
+  // probe rejected output above 131072 on both, and chat probes verified
   // vision, thinking (trace suppressed by think:false), and tools.
-  { id: "mimo-v2.6-flash", contextLength: 1048576, maxOutputTokens: 262144, capabilities: "vision thinking completion tools" },
-  { id: "mimo-v2.6-pro", contextLength: 1048576, maxOutputTokens: 262144, capabilities: "vision thinking completion tools" },
+  { id: "mimo-v2.6-flash", contextLength: 1048576, maxOutputTokens: 131072, capabilities: "vision thinking completion tools" },
+  { id: "mimo-v2.6-pro", contextLength: 1048576, maxOutputTokens: 131072, capabilities: "vision thinking completion tools" },
   { id: "kimi-k2.7-code", contextLength: 262144, maxOutputTokens: 262144, capabilities: "vision thinking completion tools" },
   { id: "kimi-k2.6", contextLength: 262144, maxOutputTokens: 262144, capabilities: "vision thinking completion tools" },
   { id: "glm-5.2", contextLength: 1048576, maxOutputTokens: 131072, capabilities: "thinking completion tools" },
   { id: "minimax-m3", contextLength: 512000, maxOutputTokens: 131072, capabilities: "vision thinking completion tools" },
   { id: "nemotron-3-ultra", contextLength: 262144, maxOutputTokens: 65536, capabilities: "thinking completion tools" },
-  { id: "deepseek-v4-pro:0813", contextLength: 1048576, maxOutputTokens: 65536, capabilities: "thinking completion tools" },
+  { id: "deepseek-v4-pro:0813", contextLength: 1048576, maxOutputTokens: 393216, capabilities: "thinking completion tools" },
   { id: "gemma4:31b", contextLength: 262144, maxOutputTokens: 262144, capabilities: "vision thinking completion tools" },
   { id: "nemotron-3-super", contextLength: 262144, maxOutputTokens: 65536, capabilities: "thinking completion tools" },
   { id: "mistral-large-4", contextLength: 1048576, maxOutputTokens: 262144, capabilities: "vision thinking completion tools" },

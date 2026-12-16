@@ -23,7 +23,7 @@ class MemoryCache implements CatalogCache {
 
 test("fallback catalog includes current cloud models and rich capabilities", () => {
   const models = fallbackModels();
-  assert.equal(models.length, 24);
+  assert.equal(models.length, 27);
   const muse = models.find((model) => model.id === "muse-spark-open");
   assert.equal(muse?.contextLength, 1048576);
   assert.equal(muse?.maxOutputTokens, 524288);
@@ -34,7 +34,7 @@ test("fallback catalog includes current cloud models and rich capabilities", () 
   });
   const minimax31 = models.find((model) => model.id === "minimax-m3.1-flash");
   assert.equal(minimax31?.contextLength, 1000000);
-  assert.equal(minimax31?.maxOutputTokens, 512000);
+  assert.equal(minimax31?.maxOutputTokens, 524288);
   assert.deepEqual(minimax31?.capabilities, {
     imageInput: true,
     toolCalling: true,
@@ -91,7 +91,7 @@ test("fallback catalog includes current cloud models and rich capabilities", () 
   assert.equal(models.some((model) => model.id === "qwen3.5:397b"), false);
   const deepseekPro0813 = models.find((model) => model.id === "deepseek-v4-pro:0813");
   assert.equal(deepseekPro0813?.contextLength, 1048576);
-  assert.equal(deepseekPro0813?.maxOutputTokens, 65536);
+  assert.equal(deepseekPro0813?.maxOutputTokens, 393216);
   assert.deepEqual(deepseekPro0813?.capabilities, {
     imageInput: false,
     toolCalling: true,
@@ -134,7 +134,7 @@ test("fallback catalog includes current cloud models and rich capabilities", () 
   });
   const hy4 = models.find((model) => model.id === "hy4");
   assert.equal(hy4?.contextLength, 1048576);
-  assert.equal(hy4?.maxOutputTokens, 65536);
+  assert.equal(hy4?.maxOutputTokens, 131072);
   assert.deepEqual(hy4?.capabilities, {
     imageInput: true,
     toolCalling: true,
@@ -142,16 +142,40 @@ test("fallback catalog includes current cloud models and rich capabilities", () 
   });
   const inkling = models.find((model) => model.id === "inkling-2-small");
   assert.equal(inkling?.contextLength, 1048576);
-  assert.equal(inkling?.maxOutputTokens, 262144);
+  assert.equal(inkling?.maxOutputTokens, 131072);
   const kimiK31 = models.find((model) => model.id === "kimi-k3.1-pro");
   assert.equal(kimiK31?.contextLength, 1048576);
   assert.equal(kimiK31?.maxOutputTokens, 1048576);
   const mimoFlash = models.find((model) => model.id === "mimo-v2.6-flash");
   assert.equal(mimoFlash?.contextLength, 1048576);
-  assert.equal(mimoFlash?.maxOutputTokens, 262144);
+  assert.equal(mimoFlash?.maxOutputTokens, 131072);
   const mimoPro = models.find((model) => model.id === "mimo-v2.6-pro");
   assert.equal(mimoPro?.contextLength, 1048576);
-  assert.equal(mimoPro?.maxOutputTokens, 262144);
+  assert.equal(mimoPro?.maxOutputTokens, 131072);
+  const ergo = models.find((model) => model.id === "ergo");
+  assert.equal(ergo?.contextLength, 1048576);
+  assert.equal(ergo?.maxOutputTokens, 131072);
+  assert.deepEqual(ergo?.capabilities, {
+    imageInput: false,
+    toolCalling: true,
+    thinking: true,
+  });
+  const glm54 = models.find((model) => model.id === "glm-5.4");
+  assert.equal(glm54?.contextLength, 1048576);
+  assert.equal(glm54?.maxOutputTokens, 131072);
+  assert.deepEqual(glm54?.capabilities, {
+    imageInput: true,
+    toolCalling: true,
+    thinking: true,
+  });
+  const deepseek1214 = models.find((model) => model.id === "deepseek-v4.1-flash:1214");
+  assert.equal(deepseek1214?.contextLength, 1048576);
+  assert.equal(deepseek1214?.maxOutputTokens, 393216);
+  assert.deepEqual(deepseek1214?.capabilities, {
+    imageInput: true,
+    toolCalling: true,
+    thinking: true,
+  });
   assert.equal(humanizeModelId("mimo-v2.6-flash"), "MiMo V2.6 Flash");
 });
 

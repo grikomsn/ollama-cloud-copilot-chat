@@ -57,6 +57,11 @@ const BEAM_PROFILE: ThinkingProfile = {
   defaultValue: "high",
   title: "Thinking Effort",
 };
+const ERGO_PROFILE: ThinkingProfile = {
+  values: ["off", "low", "medium", "high", "max"],
+  defaultValue: "high",
+  title: "Thinking Effort",
+};
 const HY4_PROFILE: ThinkingProfile = {
   values: ["off", "high"],
   defaultValue: "high",
@@ -81,12 +86,13 @@ function thinkingProfile(id: string): ThinkingProfile | undefined {
   const family = id.split(":")[0];
   if (family === "gpt-oss") return GPT_OSS_PROFILE;
   if (family === "deepseek-v4-pro" || family === "deepseek-v4.1-flash") return DEEPSEEK_V4_PROFILE;
-  if (family === "glm-5.3" || family === "glm-5.3-flash") return GLM_53_PROFILE;
+  if (family === "glm-5.3" || family === "glm-5.3-flash" || family === "glm-5.4") return GLM_53_PROFILE;
   if (family === "glm-5.2") return GLM_52_PROFILE;
   if (family === "kimi-k3") return KIMI_K3_PROFILE;
   if (family === "minimax-m3" || family === "minimax-m3.1-flash") return MINIMAX_M3_PROFILE;
   if (family === "muse-spark-open") return MUSE_SPARK_PROFILE;
   if (family === "beam") return BEAM_PROFILE;
+  if (family === "ergo") return ERGO_PROFILE;
   if (family === "hy4") return HY4_PROFILE;
   if (family === "mimo-v2.6") return MIMO_V26_PROFILE;
   if (family === "mistral-large-4") return BOOLEAN_PROFILE;
@@ -105,6 +111,8 @@ const THINKING_PROFILES = new Map<string, ThinkingProfile>([
   ["glm-5.2", GLM_52_PROFILE],
   ["glm-5.3", GLM_53_PROFILE],
   ["glm-5.3-flash", GLM_53_PROFILE],
+  ["glm-5.4", GLM_53_PROFILE],
+  ["ergo", ERGO_PROFILE],
   ["gpt-oss:20b", GPT_OSS_PROFILE],
   ["gpt-oss:120b", GPT_OSS_PROFILE],
   ["hy4", HY4_PROFILE],
