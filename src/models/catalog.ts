@@ -99,7 +99,7 @@ const SNAPSHOT: readonly SnapshotModel[] = [
   // /api/show reports a 1M context, models.dev and the model card publish the
   // 131072 output ceiling, and chat probes verified vision, thinking, and
   // tools.
-  { id: "glm-5.4", contextLength: 1048576, maxOutputTokens: 131072, capabilities: "vision thinking completion tools" },
+  { id: "glm-5.4", contextLength: 1048576, maxOutputTokens: 524288, capabilities: "vision thinking completion tools" },
   { id: "deepseek-v4.1-flash", contextLength: 1048576, maxOutputTokens: 393216, capabilities: "vision thinking completion tools" },
   // deepseek-v4.1-flash:1017 is the 2026-10-17 tagged retrain; context comes
   // from /api/show and the output ceiling from a live limit-probe rejection.
@@ -113,7 +113,7 @@ const SNAPSHOT: readonly SnapshotModel[] = [
   // kimi-k3.1-pro is the 2026-11 K3.1 Pro refresh. models.dev publishes the
   // 1048576 output ceiling; live chat probes (2026-11-25) verified vision,
   // thinking (trace suppressed by think:false), and tool capabilities.
-  { id: "kimi-k3.1-pro", contextLength: 1048576, maxOutputTokens: 1048576, capabilities: "vision thinking completion tools" },
+  { id: "kimi-k3.1-pro", contextLength: 1048576, maxOutputTokens: 524288, capabilities: "vision thinking completion tools" },
   // mimo-v2.6-flash and mimo-v2.6-pro are Xiaomi's hosted MiMo V2.6 models
   // (live verified 2026-12-16): /api/show reports a 1M context, a live limit
   // probe rejected output above 131072 on both, and chat probes verified
