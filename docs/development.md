@@ -41,29 +41,25 @@ loads authenticated request activity or quota windows, and checks native respons
 
 ## Shared kit
 
-`src/kit/` is the [copilot-chat-kit](https://github.com/copilot-chat-userland/kit)
-git submodule shared by every Copilot Chat provider extension. It compiles and
-tests with this repository (`npm test` runs its colocated tests too), so a fresh
-clone needs `git clone --recurse-submodules` or `git submodule update --init`.
-
-- Change shared behavior in the kit repository, push it, then run
-  `git submodule update --remote src/kit` here and commit the bump.
-- Keep provider quirks (auth, dialect extensions, cost tables, usage domains)
-  in this repository; configure kit modules through their options instead of
-  editing them in place.
-- Dependabot proposes kit bumps weekly; CI checks out submodules.
+`src/kit/` is the
+[copilot-chat-kit](https://github.com/copilot-chat-userland/kit) git submodule
+shared by every Copilot Chat provider extension, so a fresh clone needs
+`git clone --recurse-submodules` or `git submodule update --init`.
+[Developing an extension](https://github.com/copilot-chat-userland/kit/blob/main/docs/extension-development.md#shared-kit)
+covers bumping the kit and what belongs there instead of in this repository.
 
 ## Release
 
-Add a Changeset for user-visible work:
+User-visible changes include a Changeset:
 
 ```bash
 npm run changeset
 ```
 
-Merging to `main` updates or creates a version pull request. After the version
-pull request merges, release automation validates the project, publishes the
-VSIX to the Marketplace, and creates a GitHub release.
+Merging the version pull request publishes `grikomsn.ollama-cloud-copilot-chat`
+to the Visual Studio Marketplace and attaches the VSIX to a GitHub release.
+[Release workflow](https://github.com/copilot-chat-userland/kit/blob/main/docs/extension-development.md#release-workflow)
+covers the shared pipeline and what the package contains.
 
 ## Implementation references
 
