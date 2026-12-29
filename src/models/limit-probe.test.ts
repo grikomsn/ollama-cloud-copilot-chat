@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { PROBE_TIERS, decideProbeStep, parseMaxOutputTokensError } from "./limit-probe";
+import { PROBE_TIERS, decideProbeStep, parseMaxOutputTokensError, resolveProbedLimit } from "./limit-probe";
 
 test("parses the exact limit from an OpenAI-compat rejection message", () => {
   const message = "max_tokens (100000) exceeds model's maximum output tokens (65536) for model glm-5.3";
@@ -39,4 +39,12 @@ test("keeps the existing value for indeterminate rejections", () => {
   assert.deepEqual(decideProbeStep(65536, false, "insufficient quota"), { action: "keep-existing" });
   assert.deepEqual(decideProbeStep(65536, false, undefined), { action: "keep-existing" });
   assert.deepEqual(decideProbeStep(65536, false, "maximum output tokens (not-a-number)"), { action: "keep-existing" });
+});
+
+test("only an exact probed limit replaces the snapshot value", () => {
+  assert.equal(resolveProbedLimit(131072, { status: "probed", limit: 65536 }), 65536);
+  assert.equal(resolveProbedLimit(65536, { status: "probed", limit: 131072 }), 131072);
+  assert.equal(resolveProbedLimit(1048576, { status: "unproven", limit: 524288 }), 1048576);
+  assert.equal(resolveProbedLimit(131072, { status: "unproven", limit: 524288 }), 131072);
+  assert.equal(resolveProbedLimit(131072, { status: "indeterminate" }), 131072);
 });
