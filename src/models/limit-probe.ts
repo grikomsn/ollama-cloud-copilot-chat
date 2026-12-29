@@ -47,3 +47,16 @@ export function decideProbeStep(tier: number, accepted: boolean, errorMessage?: 
   const parsed = parseMaxOutputTokensError(errorMessage);
   return parsed !== undefined ? { action: "accept", limit: parsed } : { action: "keep-existing" };
 }
+
+/**
+ * Resolves the snapshot value after a probe. Only an exact limit from a
+ * rejection replaces the existing value: accepting the top tier is a lower
+ * bound, so it must not lower a published ceiling, and it does not prove the
+ * model can produce that much, so it must not raise one either.
+ */
+export function resolveProbedLimit(
+  existing: number,
+  probe: { readonly status: "probed" | "unproven" | "indeterminate"; readonly limit?: number },
+): number {
+  return probe.status === "probed" && probe.limit !== undefined ? probe.limit : existing;
+}

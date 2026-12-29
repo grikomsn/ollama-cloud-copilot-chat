@@ -249,10 +249,12 @@ const main = async () => {
       continue;
     }
     if (probe.status === "unproven") {
-      log(`Note: ${entry.id} accepted the top probe tier (${probe.limit}); its real limit may be higher.`);
+      const review = probe.limit > entry.maxOutputTokens ? ` above the bundled ${entry.maxOutputTokens} (manual review)` : "";
+      log(`Note: ${entry.id} accepted the top probe tier (${probe.limit})${review}; its real limit may be higher.`);
     }
-    if (probe.limit !== entry.maxOutputTokens) {
-      lineChanges.push({ entry, field: "maxOutputTokens", next: probe.limit, text: `maxOutputTokens ${entry.maxOutputTokens} -> ${probe.limit}` });
+    const next = bundled.limitProbe.resolveProbedLimit(entry.maxOutputTokens, probe);
+    if (next !== entry.maxOutputTokens) {
+      lineChanges.push({ entry, field: "maxOutputTokens", next, text: `maxOutputTokens ${entry.maxOutputTokens} -> ${next}` });
     }
   }
   log(
@@ -366,8 +368,7 @@ async function createPullRequest(changedFiles) {
 main().catch((error) => {
   console.error(error instanceof Error ? error.message : error);
   process.exitCode = 1;
+}).finally(() => {
+  // The report becomes the resync PR body, so write it only once main settles.
+  if (reportPath) writeFileSync(reportPath, `${report.join("\n")}\n`);
 });
-
-if (reportPath) {
-  writeFileSync(reportPath, `${report.join("\n")}\n`);
-}
