@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/grikomsn/ollama-cloud-copilot-chat/main/assets/cover.jpg" alt="Ollama Cloud and GitHub Copilot" width="960">
+  <img src="https://raw.githubusercontent.com/copilot-chat-userland/ollama-cloud/main/assets/cover.jpg" alt="Ollama Cloud and GitHub Copilot" width="960">
 </p>
 
 <h1 align="center">Ollama Cloud for GitHub Copilot Chat</h1>
@@ -9,8 +9,8 @@
 <p align="center">
   <a href="https://marketplace.visualstudio.com/items?itemName=grikomsn.ollama-cloud-copilot-chat"><img src="https://img.shields.io/visual-studio-marketplace/v/grikomsn.ollama-cloud-copilot-chat?style=flat-square&logo=visualstudiocode&label=Marketplace" alt="Visual Studio Marketplace version"></a>
   <a href="https://marketplace.visualstudio.com/items?itemName=grikomsn.ollama-cloud-copilot-chat"><img src="https://img.shields.io/visual-studio-marketplace/i/grikomsn.ollama-cloud-copilot-chat?style=flat-square&label=Installs" alt="Visual Studio Marketplace installs"></a>
-  <a href="https://github.com/grikomsn/ollama-cloud-copilot-chat/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/grikomsn/ollama-cloud-copilot-chat/ci.yml?branch=main&style=flat-square&label=CI" alt="CI status"></a>
-  <a href="https://github.com/grikomsn/ollama-cloud-copilot-chat/blob/main/LICENSE"><img src="https://img.shields.io/github/license/grikomsn/ollama-cloud-copilot-chat?style=flat-square" alt="MIT license"></a>
+  <a href="https://github.com/copilot-chat-userland/ollama-cloud/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/copilot-chat-userland/ollama-cloud/ci.yml?branch=main&style=flat-square&label=CI" alt="CI status"></a>
+  <a href="https://github.com/copilot-chat-userland/ollama-cloud/blob/main/LICENSE"><img src="https://img.shields.io/github/license/copilot-chat-userland/ollama-cloud?style=flat-square" alt="MIT license"></a>
 </p>
 
 This native VS Code `LanguageModelChatProvider` validates an Ollama API key, discovers hosted models, and streams responses directly from `ollama.com` into Copilot Chat without a local proxy.
@@ -44,16 +44,16 @@ Tool calls must match the current request's advertised tools. Whitespace and a `
 
 ## Documentation
 
-- [Setup, commands, settings, and troubleshooting](https://github.com/grikomsn/ollama-cloud-copilot-chat/blob/main/docs/setup.md)
-- [Models, thinking, and accounting](https://github.com/grikomsn/ollama-cloud-copilot-chat/blob/main/docs/models.md)
-- [API key and security model](https://github.com/grikomsn/ollama-cloud-copilot-chat/blob/main/docs/security.md)
-- [Development and releases](https://github.com/grikomsn/ollama-cloud-copilot-chat/blob/main/docs/development.md)
+- [Setup, commands, settings, and troubleshooting](https://github.com/copilot-chat-userland/ollama-cloud/blob/main/docs/setup.md)
+- [Models, thinking, and accounting](https://github.com/copilot-chat-userland/ollama-cloud/blob/main/docs/models.md)
+- [API key and security model](https://github.com/copilot-chat-userland/ollama-cloud/blob/main/docs/security.md)
+- [Development and releases](https://github.com/copilot-chat-userland/ollama-cloud/blob/main/docs/development.md)
 
 ## Related projects
 
-- [Codex Bridge for Copilot Chat](https://github.com/grikomsn/openai-oauth-copilot-chat)
-- [Grok for GitHub Copilot Chat](https://github.com/grikomsn/grok-copilot-chat)
-- [OpenCode for Copilot Chat](https://github.com/grikomsn/opencode-copilot-chat)
+- [Codex Bridge for Copilot Chat](https://github.com/copilot-chat-userland/codex-bridge)
+- [Grok for GitHub Copilot Chat](https://github.com/copilot-chat-userland/grok)
+- [OpenCode for Copilot Chat](https://github.com/copilot-chat-userland/opencode)
 - [Poolside for GitHub Copilot Chat](https://github.com/grikomsn/poolside-copilot-chat)
 
 Unofficial project; not affiliated with Ollama, GitHub, or Microsoft. Ollama account limits and charges still apply. Licensed under [MIT](LICENSE).

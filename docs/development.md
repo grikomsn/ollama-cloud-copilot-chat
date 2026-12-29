@@ -41,7 +41,7 @@ loads authenticated request activity or quota windows, and checks native respons
 
 ## Shared kit
 
-`src/kit/` is the [copilot-chat-kit](https://github.com/grikomsn/copilot-chat-kit)
+`src/kit/` is the [copilot-chat-kit](https://github.com/copilot-chat-userland/kit)
 git submodule shared by every Copilot Chat provider extension. It compiles and
 tests with this repository (`npm test` runs its colocated tests too), so a fresh
 clone needs `git clone --recurse-submodules` or `git submodule update --init`.

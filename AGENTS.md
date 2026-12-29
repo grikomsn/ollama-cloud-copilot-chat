@@ -17,7 +17,7 @@ local Ollama installation.
 - `src/tools/`: caller-executed tools, credential binding, and the registered web search/fetch tools
 - `src/autocomplete/`: opt-in inline suggestions over the native NDJSON engine
 - `src/usage/`: account usage, balance, and status-bar rendering
-- `src/kit/`: shared [copilot-chat-kit](https://github.com/grikomsn/copilot-chat-kit) git submodule (Unicode-safe JSON, errors, retry, request deadlines, SSE and Chat Completions parsing, message conversion, history trimming, response writing, usage payloads, pricing, context tiers, credentials, models.dev snapshots, inline-suggestion shell, VS Code API augmentations). Provider quirks stay outside it and configure it through options
+- `src/kit/`: shared [copilot-chat-kit](https://github.com/copilot-chat-userland/kit) git submodule (Unicode-safe JSON, errors, retry, request deadlines, SSE and Chat Completions parsing, message conversion, history trimming, response writing, usage payloads, pricing, context tiers, credentials, models.dev snapshots, inline-suggestion shell, VS Code API augmentations). Provider quirks stay outside it and configure it through options
 - Tests are colocated as `src/**/*.test.ts`.
 
 ## Development
