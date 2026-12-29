@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.11
+
+### Patch Changes
+
+- 5eddf00: Point repository, support, and documentation links at the new `copilot-chat-userland/ollama-cloud` home. The Marketplace extension ID is unchanged.
+
 ## 2.1.10
 
 ### Patch Changes
